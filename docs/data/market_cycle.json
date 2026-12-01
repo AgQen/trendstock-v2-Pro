@@ -1,0 +1,135 @@
+{
+  "version": "cycle-v1-experimental",
+  "as_of": "2026-12-01",
+  "generated_at": "2026-12-01T10:22:20.001143+00:00",
+  "offline": true,
+  "markets": {
+    "US": {
+      "symbol": "^GSPC",
+      "source": "데이터 없음",
+      "phase": "unknown",
+      "label": "판정 보류",
+      "reason": "253거래일 미만 또는 7일 초과 경과 데이터",
+      "watch": "자료 보완 또는 신호 확인",
+      "metrics": {
+        "date": null,
+        "n": 0,
+        "stale": true
+      }
+    },
+    "KR": {
+      "symbol": "^KS11",
+      "source": "데이터 없음",
+      "phase": "unknown",
+      "label": "판정 보류",
+      "reason": "253거래일 미만 또는 7일 초과 경과 데이터",
+      "watch": "자료 보완 또는 신호 확인",
+      "metrics": {
+        "date": null,
+        "n": 0,
+        "stale": true
+      }
+    }
+  },
+  "assets": [
+    {
+      "symbol": "SPY",
+      "name": "미국 주식",
+      "source": "기존 SQLite (가격 기준/기간 제한)",
+      "metrics": {
+        "date": "2026-07-07",
+        "n": 66,
+        "stale": true
+      },
+      "relative63_pp": null
+    },
+    {
+      "symbol": "GLD",
+      "name": "금",
+      "source": "기존 SQLite (가격 기준/기간 제한)",
+      "metrics": {
+        "date": "2026-07-07",
+        "n": 52,
+        "stale": true
+      },
+      "relative63_pp": null
+    },
+    {
+      "symbol": "DBC",
+      "name": "종합 원자재",
+      "source": "데이터 없음",
+      "metrics": {
+        "date": null,
+        "n": 0,
+        "stale": true
+      },
+      "relative63_pp": null
+    },
+    {
+      "symbol": "XLE",
+      "name": "에너지",
+      "source": "기존 SQLite (가격 기준/기간 제한)",
+      "metrics": {
+        "date": "2026-07-07",
+        "n": 66,
+        "stale": true
+      },
+      "relative63_pp": null
+    },
+    {
+      "symbol": "XLK",
+      "name": "기술주",
+      "source": "기존 SQLite (가격 기준/기간 제한)",
+      "metrics": {
+        "date": "2026-07-07",
+        "n": 66,
+        "stale": true
+      },
+      "relative63_pp": null
+    },
+    {
+      "symbol": "BIL",
+      "name": "미국 단기채",
+      "source": "데이터 없음",
+      "metrics": {
+        "date": null,
+        "n": 0,
+        "stale": true
+      },
+      "relative63_pp": null
+    }
+  ],
+  "macro_us": {
+    "GDPC1": {
+      "label": "실질 GDP 전년동기 성장률",
+      "value": null,
+      "date": null,
+      "stale": true,
+      "source": "https://fred.stlouisfed.org/series/GDPC1"
+    },
+    "UNRATE": {
+      "label": "실업률",
+      "value": null,
+      "date": null,
+      "stale": true,
+      "source": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    "T10Y3M": {
+      "label": "10년-3개월 금리차",
+      "value": null,
+      "date": null,
+      "stale": true,
+      "source": "https://fred.stlouisfed.org/series/T10Y3M"
+    },
+    "BAMLH0A0HYM2": {
+      "label": "하이일드 신용 스프레드",
+      "value": null,
+      "date": null,
+      "stale": true,
+      "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+    }
+  },
+  "credit_risk_us": "자료 부족",
+  "errors": {},
+  "note": "시장 국면은 가격 기반 실험 규칙이며 거시지표는 별도 참고. 10년 요청 구간 고점, 거래일 기준. 실시간 및 매매 신호 아님. 기존 추천 등급에 미반영."
+}
