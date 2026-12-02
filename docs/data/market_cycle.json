@@ -1,33 +1,53 @@
 {
   "version": "cycle-v1-experimental",
-  "as_of": "2026-12-01",
-  "generated_at": "2026-12-01T10:22:20.001143+00:00",
-  "offline": true,
+  "as_of": "2026-12-02",
+  "generated_at": "2026-12-02T17:04:25.968496+00:00",
+  "offline": false,
   "markets": {
     "US": {
       "symbol": "^GSPC",
-      "source": "데이터 없음",
+      "source": "Yahoo Finance (10년 요청)",
       "phase": "unknown",
       "label": "판정 보류",
-      "reason": "253거래일 미만 또는 7일 초과 경과 데이터",
+      "reason": "혼합 신호: 사계절 강제 분류하지 않음",
       "watch": "자료 보완 또는 신호 확인",
       "metrics": {
-        "date": null,
-        "n": 0,
-        "stale": true
+        "date": "2026-12-01",
+        "n": 2512,
+        "stale": false,
+        "close": 7404.2001953125,
+        "dd": -5.304178079929089,
+        "dd252": -5.304178079929089,
+        "ma200_gap": 0.6050437740042547,
+        "r63": -2.9780633761656294,
+        "r126": -2.701518252141233,
+        "r252": 8.104877643984398,
+        "recovery63": 7.1459070880797615,
+        "peak": 7818.93017578125,
+        "start": "2016-12-02"
       }
     },
     "KR": {
       "symbol": "^KS11",
-      "source": "데이터 없음",
-      "phase": "unknown",
-      "label": "판정 보류",
-      "reason": "253거래일 미만 또는 7일 초과 경과 데이터",
-      "watch": "자료 보완 또는 신호 확인",
+      "source": "Yahoo Finance (10년 요청)",
+      "phase": "winter",
+      "label": "겨울 · 하락",
+      "reason": "고점 대비 -20% 이하, MA200 하회, 3개월 하락",
+      "watch": "금·단기채의 상대강도 관찰",
       "metrics": {
-        "date": null,
-        "n": 0,
-        "stale": true
+        "date": "2026-12-01",
+        "n": 2446,
+        "stale": false,
+        "close": 5284.580078125,
+        "dd": -42.020393860734565,
+        "dd252": -42.020393860734565,
+        "ma200_gap": -18.899427975555692,
+        "r63": -22.15829165715476,
+        "r126": -35.43808401528228,
+        "r252": 34.484453913891365,
+        "recovery63": 12.49747934099059,
+        "peak": 9114.5498046875,
+        "start": "2016-12-02"
       }
     }
   },
@@ -35,101 +55,161 @@
     {
       "symbol": "SPY",
       "name": "미국 주식",
-      "source": "기존 SQLite (가격 기준/기간 제한)",
+      "source": "Yahoo Finance (10년 요청)",
       "metrics": {
-        "date": "2026-07-07",
-        "n": 66,
-        "stale": true
+        "date": "2026-12-01",
+        "n": 2512,
+        "stale": false,
+        "close": 739.0499877929688,
+        "dd": -5.139334054128241,
+        "dd252": -5.139334054128241,
+        "ma200_gap": 1.0213100481033743,
+        "r63": -2.7428962751106623,
+        "r126": -2.2086371664834736,
+        "r252": 9.311426021521418,
+        "recovery63": 7.138196084232962,
+        "peak": 779.0900268554688,
+        "start": "2016-12-02"
       },
-      "relative63_pp": null
+      "relative63_pp": 0.0
     },
     {
       "symbol": "GLD",
       "name": "금",
-      "source": "기존 SQLite (가격 기준/기간 제한)",
+      "source": "Yahoo Finance (10년 요청)",
       "metrics": {
-        "date": "2026-07-07",
-        "n": 52,
-        "stale": true
+        "date": "2026-12-01",
+        "n": 2512,
+        "stale": false,
+        "close": 330.6199951171875,
+        "dd": -33.329300426206075,
+        "dd252": -33.329300426206075,
+        "ma200_gap": -17.738140882968022,
+        "r63": -16.667928136814748,
+        "r126": -19.742690782824933,
+        "r252": -14.762299949677626,
+        "recovery63": 2.4003469251415277,
+        "peak": 495.8999938964844,
+        "start": "2016-12-02"
       },
-      "relative63_pp": null
+      "relative63_pp": -13.925031861704085
     },
     {
       "symbol": "DBC",
       "name": "종합 원자재",
-      "source": "데이터 없음",
+      "source": "Yahoo Finance (10년 요청)",
       "metrics": {
-        "date": null,
-        "n": 0,
-        "stale": true
+        "date": "2026-12-01",
+        "n": 2512,
+        "stale": false,
+        "close": 29.920000076293945,
+        "dd": -12.258060366188584,
+        "dd252": -12.258060366188584,
+        "ma200_gap": 0.06605322735149244,
+        "r63": -6.295021013689183,
+        "r126": -0.664013138668107,
+        "r252": 34.11530154595943,
+        "recovery63": 3.065791831199838,
+        "peak": 34.099998474121094,
+        "start": "2016-12-02"
       },
-      "relative63_pp": null
+      "relative63_pp": -3.552124738578521
     },
     {
       "symbol": "XLE",
       "name": "에너지",
-      "source": "기존 SQLite (가격 기준/기간 제한)",
+      "source": "Yahoo Finance (10년 요청)",
       "metrics": {
-        "date": "2026-07-07",
-        "n": 66,
-        "stale": true
+        "date": "2026-12-01",
+        "n": 2512,
+        "stale": false,
+        "close": 63.09000015258789,
+        "dd": -9.897167698828714,
+        "dd252": -9.897167698828714,
+        "ma200_gap": 6.071071128738192,
+        "r63": -2.0148011065756255,
+        "r126": 10.287617848564334,
+        "r252": 43.47998275325089,
+        "recovery63": 5.378321827542676,
+        "peak": 70.0199966430664,
+        "start": "2016-12-02"
       },
-      "relative63_pp": null
+      "relative63_pp": 0.7280951685350368
     },
     {
       "symbol": "XLK",
       "name": "기술주",
-      "source": "기존 SQLite (가격 기준/기간 제한)",
+      "source": "Yahoo Finance (10년 요청)",
       "metrics": {
-        "date": "2026-07-07",
-        "n": 66,
-        "stale": true
+        "date": "2026-12-01",
+        "n": 2512,
+        "stale": false,
+        "close": 165.5399932861328,
+        "dd": -18.049508274191673,
+        "dd252": -18.049508274191673,
+        "ma200_gap": -3.5431081050804947,
+        "r63": -9.7510498915939,
+        "r126": -16.28536514863691,
+        "r252": 16.26658250272346,
+        "recovery63": 11.093214810190833,
+        "peak": 202.0,
+        "start": "2016-12-02"
       },
-      "relative63_pp": null
+      "relative63_pp": -7.008153616483237
     },
     {
       "symbol": "BIL",
       "name": "미국 단기채",
-      "source": "데이터 없음",
+      "source": "Yahoo Finance (10년 요청)",
       "metrics": {
-        "date": null,
-        "n": 0,
-        "stale": true
+        "date": "2026-12-01",
+        "n": 2512,
+        "stale": false,
+        "close": 91.38999938964844,
+        "dd": -0.305442112893739,
+        "dd252": -0.305442112893739,
+        "ma200_gap": 1.1307031400434653,
+        "r63": 0.6257973043740872,
+        "r126": 1.5325144394757517,
+        "r252": 3.364285658813393,
+        "recovery63": 0.6147842711383911,
+        "peak": 91.66999816894531,
+        "start": "2016-12-02"
       },
-      "relative63_pp": null
+      "relative63_pp": 3.3686935794847495
     }
   ],
   "macro_us": {
     "GDPC1": {
       "label": "실질 GDP 전년동기 성장률",
-      "value": null,
-      "date": null,
-      "stale": true,
-      "source": "https://fred.stlouisfed.org/series/GDPC1"
+      "value": 2.29,
+      "date": "2026-07-01",
+      "source": "https://fred.stlouisfed.org/series/GDPC1",
+      "stale": false
     },
     "UNRATE": {
       "label": "실업률",
-      "value": null,
-      "date": null,
-      "stale": true,
-      "source": "https://fred.stlouisfed.org/series/UNRATE"
+      "value": 4.1,
+      "date": "2026-10-01",
+      "source": "https://fred.stlouisfed.org/series/UNRATE",
+      "stale": false
     },
     "T10Y3M": {
       "label": "10년-3개월 금리차",
-      "value": null,
-      "date": null,
-      "stale": true,
-      "source": "https://fred.stlouisfed.org/series/T10Y3M"
+      "value": 0.61,
+      "date": "2026-11-30",
+      "source": "https://fred.stlouisfed.org/series/T10Y3M",
+      "stale": false
     },
     "BAMLH0A0HYM2": {
       "label": "하이일드 신용 스프레드",
-      "value": null,
-      "date": null,
-      "stale": true,
-      "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+      "value": 3.51,
+      "date": "2026-12-01",
+      "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "stale": false
     }
   },
-  "credit_risk_us": "자료 부족",
+  "credit_risk_us": "5%p 미만 (위험 없음 의미 아님)",
   "errors": {},
   "note": "시장 국면은 가격 기반 실험 규칙이며 거시지표는 별도 참고. 10년 요청 구간 고점, 거래일 기준. 실시간 및 매매 신호 아님. 기존 추천 등급에 미반영."
 }
