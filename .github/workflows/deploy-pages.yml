@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Daily TrendStock Refresh", "Weekly Prompt Tuning"]
+    workflows: ["Daily TrendStock Refresh", "Weekly Prompt Tuning", "Refresh Market Cycle Only"]
     types: [completed]
     branches: [main]
 permissions:

@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 from .db import get_conn, init_db, now_iso
 
 PRICING = {
+    "gpt-5.4-mini": {"input": 0.75, "output": 4.50, "cache_read": 0.075},
     "claude-sonnet-4-6":   {"input": 3.0,  "output": 15.0, "cache_read": 0.30},
     "claude-opus-4-7":     {"input": 15.0, "output": 75.0, "cache_read": 1.50},
     "claude-haiku-4-5":    {"input": 1.0,  "output": 5.0,  "cache_read": 0.10},
@@ -31,9 +32,9 @@ def _model_pricing(model: str) -> dict:
     if model in PRICING:
         return PRICING[model]
     for key, p in PRICING.items():
-        if model.startswith(key.split("-4")[0]):  # 'claude-sonnet', 'claude-opus' 등
+        if model.startswith(key + "-") or (key.startswith("claude-") and model.startswith(key.split("-4")[0])):  # 'claude-sonnet', 'claude-opus' 등
             return p
-    return PRICING["claude-sonnet-4-6"]  # default
+    raise ValueError(f"Unknown model pricing: {model}")
 
 
 def log_usage(

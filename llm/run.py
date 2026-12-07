@@ -1,12 +1,12 @@
 """LLM 일일 분석 자동 실행 (프로덕션).
 
-전제: 환경변수 ANTHROPIC_API_KEY 설정.
-실행: python -m llm.run [--date YYYY-MM-DD] [--model claude-sonnet-4-6]
+전제: 환경변수 OPENAI_API_KEY 설정.
+실행: python -m llm.run [--date YYYY-MM-DD] [--model gpt-5.4-mini]
 
 흐름:
   1) DB에서 가격/거래량/섹터/펀더 컨텍스트 수집
   2) prompt.build_messages() 로 LLM 입력 구성
-  3) Anthropic API 호출
+  3) OpenAI Responses API 호출
   4) schema.DailyAnalysis 로 검증 (할루시네이션 방어 19.3.4)
   5) collectors.save_analysis.save() 로 DB에 박아넣기
 
@@ -26,11 +26,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from collectors.db import get_conn, init_db
 from collectors.save_analysis import save
-from collectors.token_logger import log_from_anthropic_response
+from llm.openai_client import request, DEFAULT_MODEL
 from llm.prompt import build_messages
 from llm.schema import DailyAnalysis
+from llm.cycle_context import load_cycle_context
 
-DEFAULT_MODEL = "claude-sonnet-4-6"
 MAX_TOKENS = 16000
 
 
@@ -167,30 +167,15 @@ def collect_context(analysis_date: str) -> dict:
         "sector_summary": sector_summary,
         "fundamentals_pool": [],  # fundamentals.py 와 통합 시 채움
         "news_pool": [],          # NewsAPI 통합 시 채움
-        "macro_snapshot": {},     # FRED 통합 시 채움
+        "macro_snapshot": load_cycle_context(analysis_date),
         "recent_leaders_history": recent_leaders_history,
     }
 
 
-def call_claude(model: str, system: str, user: str,
-                category: str = "daily_analysis",
-                note: str | None = None) -> str:
-    from anthropic import Anthropic
-    client = Anthropic()
-    resp = client.messages.create(
-        model=model,
-        max_tokens=MAX_TOKENS,
-        system=system,
-        messages=[{"role": "user", "content": user}],
-    )
-    # 토큰 사용 자동 기록
-    try:
-        cost = log_from_anthropic_response(category, model, resp, note=note)
-        print(f"  [TOKEN] {category}  in={resp.usage.input_tokens} "
-              f"out={resp.usage.output_tokens}  ≈ ${cost:.4f}")
-    except Exception as e:
-        print(f"  [WARN] 토큰 기록 실패: {e}")
-    return resp.content[0].text
+def call_openai(model: str, system: str, user: str,
+                category: str = "daily_analysis", note: str | None = None) -> str:
+    return request(model, system, user, category=category,
+                   max_tokens=MAX_TOKENS, note=note).output_text
 
 
 def _strip_code_fence(s: str) -> str:
@@ -206,8 +191,8 @@ def _strip_code_fence(s: str) -> str:
 
 def run_daily(analysis_date: str | None = None,
               model: str = DEFAULT_MODEL) -> dict | None:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("  [SKIP] ANTHROPIC_API_KEY 미설정 — LLM 분석 건너뜀.")
+    if not os.environ.get("OPENAI_API_KEY"):
+        print("  [SKIP] OPENAI_API_KEY 미설정 — LLM 분석 건너뜀.")
         print("         (룰 기반 등급/적중률은 정상 갱신됨)")
         return None
 
@@ -231,7 +216,7 @@ def run_daily(analysis_date: str | None = None,
     # 1차 시도 + 1회 재시도
     for attempt in range(2):
         try:
-            raw = call_claude(model, system, user)
+            raw = call_openai(model, system, user)
             cleaned = _strip_code_fence(raw)
             parsed = json.loads(cleaned)
             parsed["model_name"] = model

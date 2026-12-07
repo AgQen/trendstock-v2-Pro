@@ -1,7 +1,7 @@
 // Service Worker — network-first for HTML/JSON (즉시 갱신 보장),
 // 정적 리소스(icon, manifest)만 캐시 우선.
 const PREFIX = "trendstock-" + self.registration.scope + "-";
-const CACHE = PREFIX + "cycle-standalone-v1";   // UI 큰 변경 시 bump
+const CACHE = PREFIX + "cycle-guide-v3";   // UI 큰 변경 시 bump
 const STATIC_ASSETS = ["./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (e) => {

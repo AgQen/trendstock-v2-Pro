@@ -1,5 +1,5 @@
 yfinance>=0.2.40
 pykrx>=1.0.45
 pydantic>=2,<3
-anthropic
+openai>=2,<3
 tzdata

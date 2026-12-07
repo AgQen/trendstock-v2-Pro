@@ -1,0 +1,30 @@
+name: Refresh Market Cycle Only
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: trendstock-data-write
+  cancel-in-progress: false
+jobs:
+  refresh-cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet -r requirements.txt
+      - run: python -m collectors.market_cycle
+      - name: Commit market cycle data only
+        run: |
+          git config user.name 'trendstock-bot'
+          git config user.email 'noreply@users.noreply.github.com'
+          git add docs/data/market_cycle.json
+          if ! git diff --cached --quiet; then
+            git commit -m "refresh market cycle $(date -u +%Y-%m-%d)"
+            git push origin main
+          fi

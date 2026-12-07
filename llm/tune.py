@@ -9,7 +9,7 @@ llm/prompt.py 의 SYSTEM_PROMPT 자동 갱신 + 변경 이력 git commit.
   3) 새 prompt 길이가 기존의 50%~200% 범위 내 (급격한 변화 방지)
   4) 첫 다음 일일 분석에서 출력 검증 실패 시 자동 롤백 (TODO: 사후 추가)
 
-비용: 주 1회 약 $0.075 (Sonnet) — 월 4회 $0.30, 연 $3.6.
+비용: OpenAI API 사용량에 따라 달라짐.
 """
 
 from __future__ import annotations
@@ -24,14 +24,14 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from collectors.db import get_conn, init_db, now_iso
-from collectors.token_logger import log_from_anthropic_response
+from llm.openai_client import request, DEFAULT_MODEL
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT_FILE = ROOT / "llm" / "prompt.py"
 HISTORY_FILE = ROOT / "llm" / "prompt_history.md"
 
-TUNE_MODEL = "claude-sonnet-4-6"
-MAX_TOKENS = 8000
+TUNE_MODEL = DEFAULT_MODEL
+MAX_TOKENS = 16000
 
 META_SYSTEM = """\
 You are a prompt engineering specialist. You will be given:
@@ -193,8 +193,8 @@ def _append_history(entry: dict) -> None:
 
 def tune() -> dict | None:
     """프롬프트 자동 튜닝. API 키 없으면 None 반환."""
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("  [SKIP] ANTHROPIC_API_KEY 미설정 — prompt tuning 건너뜀.")
+    if not os.environ.get("OPENAI_API_KEY"):
+        print("  [SKIP] OPENAI_API_KEY 미설정 — prompt tuning 건너뜀.")
         return None
 
     track = _gather_track_record()
@@ -211,19 +211,11 @@ def tune() -> dict | None:
         "track_record": track,
     }, ensure_ascii=False, indent=2)
 
-    from anthropic import Anthropic
-    client = Anthropic()
-    print(f"  Claude {TUNE_MODEL} 에 prompt 튜닝 요청 중...")
-    resp = client.messages.create(
-        model=TUNE_MODEL,
-        max_tokens=MAX_TOKENS,
-        system=META_SYSTEM,
-        messages=[{"role": "user", "content": user_payload}],
-    )
-    log_from_anthropic_response("reinforcement", TUNE_MODEL, resp,
-                                note="weekly prompt tune")
-
-    raw = resp.content[0].text.strip()
+    print(f"  OpenAI {TUNE_MODEL} 에 prompt 튜닝 요청 중...")
+    resp = request(TUNE_MODEL, META_SYSTEM, user_payload,
+                   category="reinforcement", max_tokens=MAX_TOKENS,
+                   note="manual prompt tune")
+    raw = resp.output_text.strip()
     if raw.startswith("```"):
         raw = raw.split("```", 2)[1]
         if raw.lstrip().startswith("json"):

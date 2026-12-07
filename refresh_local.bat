@@ -7,7 +7,7 @@ set "PY=.venv\Scripts\python.exe"
 "%PY%" -m collectors.market_cycle || goto fail
 "%PY%" -m collectors.run_all || goto fail
 "%PY%" -m collectors.verify_predictions || goto fail
-if not defined ANTHROPIC_API_KEY goto ratings
+if not defined OPENAI_API_KEY goto ratings
 "%PY%" -m llm.run || goto fail
 :ratings
 "%PY%" -m collectors.rerate || goto fail
